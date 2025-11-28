@@ -31,10 +31,11 @@ body {
   gap: 2rem;
 }
 .card {
+  box-shadow: 5px 5px 50px var(--grey-400);
   padding: 2rem;
   border-radius: 0.5rem;
-
   color: var(--purple-50);
+
   h2 {
     margin-bottom: 1rem;
     font-weight: 600;
@@ -98,5 +99,49 @@ footer {
 
   .attribution a {
     color: hsl(228, 45%, 44%);
+  }
+}
+@media (width > 1200px) {
+  #app {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-areas:
+      "col1 col1 col2 col3"
+      "col4 col5 col5 col3";
+
+    & .card:nth-child(1) {
+      grid-area: col1;
+    }
+    & .card:nth-child(2) {
+      grid-area: col2;
+    }
+    & .card:nth-child(3) {
+      grid-area: col4;
+    }
+    & .card:nth-child(4) {
+      grid-area: col5;
+    }
+    & .card:nth-child(5) {
+      grid-area: col3;
+      width: 250px;
+    }
+
+    .card {
+      padding: 2rem;
+      border-radius: 0.5rem;
+
+      h2 {
+        margin-bottom: 1rem;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      p {
+        font-size: 11px;
+        letter-spacing: 0px;
+        line-height: 150%;
+        font-weight: 400;
+      }
+    }
   }
 }
